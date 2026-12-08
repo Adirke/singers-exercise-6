@@ -1,0 +1,169 @@
+/* ===== עיצוב בהשראת הופעה חיה: במה חשוכה, זרקורים וכרטיסי כניסה ===== */
+
+/* משתנים: כל הצבעים במקום אחד, קל לשנות */
+:root {
+  --stage: #12101f;       /* רקע הבמה */
+  --spot-pink: #ff4d8d;   /* זרקור ורוד */
+  --spot-cyan: #29d3c9;   /* זרקור טורקיז */
+  --ticket: #fff8ec;      /* צבע הכרטיס */
+  --ink: #2a2438;         /* צבע הטקסט בכרטיס */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* הבמה: רקע כהה עם שני "זרקורים" רכים מלמעלה */
+body {
+  margin: 0;
+  padding: 30px 20px 60px;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255, 77, 141, 0.35), transparent 40%),
+    radial-gradient(circle at 85% 0%, rgba(41, 211, 201, 0.30), transparent 40%),
+    var(--stage);
+  background-attachment: fixed;
+}
+
+/* כותרת עם טקסט בצבעי הזרקורים */
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  margin: 10px 0 30px;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #ff8fb5, #ffffff, #7ff5ec);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* שורת הכפתורים */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+/* כפתורים בסגנון "לד" של במה */
+nav button {
+  padding: 10px 20px;
+  font-size: 15px;
+  font-family: inherit;
+  color: white;
+  background: transparent;
+  border: 2px solid var(--spot-cyan);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+nav button:hover {
+  background: var(--spot-cyan);
+  color: var(--stage);
+  box-shadow: 0 0 18px var(--spot-cyan);
+  transform: translateY(-2px);
+}
+
+/* אזור הכרטיסים */
+#cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* כל כרטיס נראה ככרטיס כניסה להופעה */
+article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 290px;
+  padding: 25px 20px 20px;
+  background: var(--ticket);
+  color: var(--ink);
+  border-radius: 16px;
+  border-top: 6px solid var(--spot-pink);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s;
+}
+
+/* כרטיס "קופץ" ומסתובב קצת במעבר עכבר */
+article:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+/* כל כרטיס שני מקבל פס בצבע השני */
+article:nth-child(even) {
+  border-top-color: var(--spot-cyan);
+}
+
+/* "חורי הניקוב" של כרטיס הכניסה, בשני הצדדים של קו התלישה */
+article h2::before,
+article h2::after {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--stage);
+}
+
+article h2::before {
+  right: -32px;
+}
+
+article h2::after {
+  left: -32px;
+}
+
+/* התמונה עגולה כמו תקליט, ומופיעה ראשונה בכרטיס */
+article img {
+  order: -1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid var(--ink);
+  box-shadow: 0 0 0 4px var(--spot-pink);
+}
+
+article:nth-child(even) img {
+  box-shadow: 0 0 0 4px var(--spot-cyan);
+}
+
+/* שם הזמר, עם קו מקווקו מתחתיו כמו "קו תלישה" */
+article h2 {
+  position: relative;
+  margin: 22px 0 12px;
+  padding-bottom: 12px;
+  width: 100%;
+  text-align: center;
+  border-bottom: 2px dashed #cbbfd8;
+}
+
+/* התיאור: גובה מוגבל עם גלילה, כדי שתיאור ארוך לא ימתח את הכרטיס */
+article p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: justify;
+  max-height: 180px;
+  overflow-y: auto;
+  padding-left: 6px;
+}
+
+/* מסכים קטנים (טלפון) */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  nav button {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+}
